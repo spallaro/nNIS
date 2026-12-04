@@ -15,7 +15,7 @@ namespace nNIS.Compat;
 
 /// <summary>
 /// The members of the newer base library that the code uses and the older targets lack, as extension members with
-/// the same names, so that the code itself has no <c>#if</c> (as in nMRTD). Only compiled for .NET Framework and
+/// the same names, so that the code itself has no <c>#if</c>. Only compiled for .NET Framework and
 /// .NET 6.
 /// </summary>
 internal static class NetFrameworkCompat

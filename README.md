@@ -117,11 +117,11 @@ The tests run on all five targets. They use a simulated card (`nNIS.Tests/FakeCa
 
 ## Static analysis
 
-The repository is analyzed with a local SonarQube (project key `nNIS`), including test coverage. From PowerShell,
-with an analysis token in `$token`:
+The repository can be analyzed with SonarQube (project key `nNIS`), including test coverage. From PowerShell,
+with the server address in `$url` and an analysis token in `$token`:
 
 ```powershell
-dotnet-sonarscanner begin /k:"nNIS" /n:"nNIS" /v:"0.1.0" /d:sonar.host.url="http://localhost:9000" /d:sonar.token="$token" /d:sonar.cs.opencover.reportsPaths="nNIS.Tests/TestResults/**/coverage.opencover.xml" /d:sonar.coverage.exclusions="nNIS.Cli/**"
+dotnet-sonarscanner begin /k:"nNIS" /n:"nNIS" /v:"0.1.0" /d:sonar.host.url="$url" /d:sonar.token="$token" /d:sonar.cs.opencover.reportsPaths="nNIS.Tests/TestResults/**/coverage.opencover.xml" /d:sonar.coverage.exclusions="nNIS.Cli/**"
 dotnet build nNIS.sln --no-incremental
 dotnet test nNIS.sln --no-build --collect:"XPlat Code Coverage" --results-directory nNIS.Tests/TestResults
 dotnet-sonarscanner end /d:sonar.token="$token"
@@ -134,10 +134,10 @@ paths.
 
 ## Targets
 
-.NET 10, .NET 8, .NET 6, .NET Framework 4.7.2 and .NET Framework 4.6.2, the same as nMRTD and MiniBer. Native AOT
+.NET 10, .NET 8, .NET 6, .NET Framework 4.7.2 and .NET Framework 4.6.2. Native AOT
 compatible on .NET 8 and 10, trimming compatible on .NET 6 and later. The only dependency is
-[PCSC](https://github.com/danm-de/pcsc-sharp) (WinSCard on Windows, PC/SC-lite on Linux and macOS), the same used by
-nMRTD; on .NET Framework also `System.Memory`.
+[PCSC](https://github.com/danm-de/pcsc-sharp) (WinSCard on Windows, PC/SC-lite on Linux and macOS); on .NET Framework
+also `System.Memory`.
 
 ## License
 

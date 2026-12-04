@@ -13,7 +13,7 @@ namespace nNIS;
 
 /// <summary>
 /// A connection to the card on a PC/SC reader (WinSCard on Windows, PC/SC-lite on Linux and macOS), through the
-/// <c>PCSC</c> package, the same used by nMRTD. Contactless readers present a CIE placed on them as a card
+/// <c>PCSC</c> package. Contactless readers present a CIE placed on them as a card
 /// in the reader, like a contact card.
 /// </summary>
 public sealed class PcscTransport : IApduTransport, IDisposable

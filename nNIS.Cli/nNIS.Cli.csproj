@@ -19,7 +19,7 @@
   </PropertyGroup>
 
   <!-- Native AOT publish (dotnet publish -r win-x64, for example): supported by the SDK from .NET 8, so net6.0
-       publishes as a regular build. Same targets as nMRTD.Cli. -->
+       publishes as a regular build. -->
   <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
     <PublishAot>true</PublishAot>
   </PropertyGroup>

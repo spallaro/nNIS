@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Code coverage settings, used when the tests run with collect "XPlat Code Coverage" (as in nMRTD). -->
+<!-- Code coverage settings, used when the tests run with collect "XPlat Code Coverage". -->
 <RunSettings>
   <DataCollectionRunSettings>
     <DataCollectors>

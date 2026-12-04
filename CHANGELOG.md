@@ -11,10 +11,10 @@ First version.
   path of the official CIE middleware). It handles `61 XX` (GET RESPONSE) and `6C XX` (Le corrected) and reports
   every exchange through the `ApduExchanged` event.
 - `Nis` checks that the content is 12 ASCII digits.
-- `PcscTransport` connects to a card through PC/SC (the `PCSC` package, as in nMRTD); `PcscReaders` lists the
+- `PcscTransport` connects to a card through PC/SC (the `PCSC` package); `PcscReaders` lists the
   readers and waits for a card to be placed on a reader or removed from it, and for a reader to be connected.
 - `IApduTransport`, to read through another channel.
-- Targets: .NET 10, .NET 8, .NET 6, .NET Framework 4.7.2 and 4.6.2, as nMRTD and MiniBer; Native AOT compatible on
-  .NET 8 and 10.
+- Targets: .NET 10, .NET 8, .NET 6, .NET Framework 4.7.2 and 4.6.2; Native AOT compatible on .NET 8
+  and 10.
 - The command-line tool `nNIS.Cli` (.NET 6, 8 and 10, not in the package): reads every card placed on the reader, or one with `--once`,
   and logs the APDUs in hexadecimal.
