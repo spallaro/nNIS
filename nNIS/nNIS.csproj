@@ -1,0 +1,84 @@
+<!--
+  © 2026 Sebastiano Pallaro
+  Released under the terms of MIT license.
+  Please see LICENSE for more details.
+  -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <!-- net8.0 is out of support but kept so that .NET 8 and 9 apps can use the library. -->
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <RootNamespace>nNIS</RootNamespace>
+    <AssemblyName>nNIS</AssemblyName>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- Trimming and Native AOT (both targets are .NET 8 or later). -->
+  <PropertyGroup>
+    <IsTrimmable>true</IsTrimmable>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+  </PropertyGroup>
+
+  <!-- NuGet package metadata -->
+  <PropertyGroup>
+    <PackageId>nNIS</PackageId>
+    <Version>0.1.0</Version>
+    <Title>nNIS</Title>
+    <Description>Reads the NIS (Numero Identificativo Servizi, EF.ID_Servizi) of the Italian electronic identity card (CIE 3.0) with PC/SC readers, contactless or contact, without the PIN.</Description>
+    <Authors>Sebastiano Pallaro</Authors>
+    <!-- A fixed string, not the current year: the build output must not depend on the date. -->
+    <Copyright>© 2026 $(Authors)</Copyright>
+    <PackageTags>cie;nis;id-servizi;carta-identita-elettronica;eid;smartcard;pcsc;nfc</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/spallaro/nNIS</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/spallaro/nNIS</PackageProjectUrl>
+    <PackageReleaseNotes>$([System.IO.File]::ReadAllText($(MSBuildProjectDirectory)/../CHANGELOG.md))</PackageReleaseNotes>
+
+    <!-- Assembly related properties -->
+    <AssemblyTitle>$(PackageId)</AssemblyTitle>
+    <AssemblyCompany>$(Authors)</AssemblyCompany>
+    <AssemblyProduct>$(PackageId)</AssemblyProduct>
+    <AssemblyVersion>$(Version)</AssemblyVersion>
+    <FileVersion>$(Version)</FileVersion>
+  </PropertyGroup>
+
+  <!-- Debugging support for package consumers: Source Link (built into the .NET 8+ SDK, see
+       Directory.Build.props) and the PDB embedded in the DLL, with the sources, so no .snupkg is needed. -->
+  <PropertyGroup>
+    <DebugType>embedded</DebugType>
+    <EmbedAllSources>true</EmbedAllSources>
+  </PropertyGroup>
+
+  <!-- Build the .nupkg automatically, but only for Release builds. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <!-- Lets the test project reach internal members. Only for unsigned builds: a strong-named assembly
+       would need the test assembly's public key here, and the signed release build
+       (D:\GIT\nNIS_Builder\BuildSignPack.bat, SignAssembly=true) does not need it. -->
+  <ItemGroup Condition="'$(SignAssembly)' != 'true'">
+    <InternalsVisibleTo Include="nNIS.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PCSC" Version="7.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- nuget.org shows a shorter README; the full one is on GitHub. -->
+    <None Include="..\README-NUGET.md" Pack="true" PackagePath="\README.md" />
+  </ItemGroup>
+
+</Project>

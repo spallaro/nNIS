@@ -1,0 +1,18 @@
+# Changelog for nNIS
+
+## 0.1.0
+
+First version.
+
+### Added
+
+- `CieNisReader` reads EF.ID_Servizi of a CIE 3.0 without the PIN: SELECT of the IAS application, READ BINARY by
+  short file identifier, and the fallbacks SELECT of the file by identifier and SELECT of the CIE application (the
+  path of the official CIE middleware). It handles `61 XX` (GET RESPONSE) and `6C XX` (Le corrected) and reports
+  every exchange through the `ApduExchanged` event.
+- `Nis` checks that the content is 12 ASCII digits.
+- `PcscTransport` connects to a card through PC/SC (the `PCSC` package, as in nMRTD); `PcscReaders` lists the
+  readers and waits for a card to be placed on a reader or removed from it, and for a reader to be connected.
+- `IApduTransport`, to read through another channel.
+- The command-line tool `nNIS.Cli` (not in the package): reads every card placed on the reader, or one with `--once`,
+  and logs the APDUs in hexadecimal.

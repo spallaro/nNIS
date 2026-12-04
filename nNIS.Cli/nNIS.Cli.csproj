@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <InvariantGlobalization>true</InvariantGlobalization>
+
+    <RootNamespace>nNIS.Cli</RootNamespace>
+    <AssemblyName>nNIS.Cli</AssemblyName>
+
+    <!-- Test/demo console app, not part of the published NuGet package. -->
+    <IsPackable>false</IsPackable>
+
+    <!-- Native AOT publish (dotnet publish -r win-x64, for example). -->
+    <PublishAot>true</PublishAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\nNIS\nNIS.csproj" />
+  </ItemGroup>
+
+</Project>
