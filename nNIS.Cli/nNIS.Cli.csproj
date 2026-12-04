@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net6.0;net8.0;net10.0</TargetFrameworks>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -16,7 +16,11 @@
     <!-- Test/demo console app, not part of the published NuGet package. -->
     <IsPackable>false</IsPackable>
 
-    <!-- Native AOT publish (dotnet publish -r win-x64, for example). -->
+  </PropertyGroup>
+
+  <!-- Native AOT publish (dotnet publish -r win-x64, for example): supported by the SDK from .NET 8, so net6.0
+       publishes as a regular build. Same targets as nMRTD.Cli. -->
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
     <PublishAot>true</PublishAot>
   </PropertyGroup>
 

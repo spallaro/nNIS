@@ -22,19 +22,18 @@ public static class Hex
             return string.Empty;
         }
 
-        return string.Create(bytes.Length * 3 - 1, bytes.ToArray(), static (chars, data) =>
+        const string digits = "0123456789ABCDEF";
+        char[] chars = new char[bytes.Length * 3 - 1];
+        for (int i = 0; i < bytes.Length; i++)
         {
-            const string digits = "0123456789ABCDEF";
-            for (int i = 0; i < data.Length; i++)
+            int position = i * 3;
+            if (i > 0)
             {
-                int position = i * 3;
-                if (i > 0)
-                {
-                    chars[position - 1] = ' ';
-                }
-                chars[position] = digits[data[i] >> 4];
-                chars[position + 1] = digits[data[i] & 0x0F];
+                chars[position - 1] = ' ';
             }
-        });
+            chars[position] = digits[bytes[i] >> 4];
+            chars[position + 1] = digits[bytes[i] & 0x0F];
+        }
+        return new string(chars);
     }
 }

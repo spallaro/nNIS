@@ -14,5 +14,7 @@ First version.
 - `PcscTransport` connects to a card through PC/SC (the `PCSC` package, as in nMRTD); `PcscReaders` lists the
   readers and waits for a card to be placed on a reader or removed from it, and for a reader to be connected.
 - `IApduTransport`, to read through another channel.
-- The command-line tool `nNIS.Cli` (not in the package): reads every card placed on the reader, or one with `--once`,
+- Targets: .NET 10, .NET 8, .NET 6, .NET Framework 4.7.2 and 4.6.2, as nMRTD and MiniBer; Native AOT compatible on
+  .NET 8 and 10.
+- The command-line tool `nNIS.Cli` (.NET 6, 8 and 10, not in the package): reads every card placed on the reader, or one with `--once`,
   and logs the APDUs in hexadecimal.

@@ -27,13 +27,13 @@ internal sealed class FakeCard : IApduTransport
             queue = new Queue<byte[]>();
             _responses[key] = queue;
         }
-        queue.Enqueue(Convert.FromHexString(Normalize(response)));
+        queue.Enqueue(FromHex(Normalize(response)));
         return this;
     }
 
     public byte[] Transmit(byte[] command)
     {
-        string key = Convert.ToHexString(command);
+        string key = Normalize(Hex.Format(command));
         Received.Add(Hex.Format(command));
         if (_responses.TryGetValue(key, out Queue<byte[]>? queue) && queue.Count > 0)
         {
@@ -43,4 +43,15 @@ internal sealed class FakeCard : IApduTransport
     }
 
     private static string Normalize(string hex) => hex.Replace(" ", string.Empty).ToUpperInvariant();
+
+    private static byte[] FromHex(string hex)
+    {
+        byte[] bytes = new byte[hex.Length / 2];
+        for (int i = 0; i < bytes.Length; i++)
+        {
+            bytes[i] = byte.Parse(hex.Substring(2 * i, 2), System.Globalization.NumberStyles.HexNumber,
+                System.Globalization.CultureInfo.InvariantCulture);
+        }
+        return bytes;
+    }
 }

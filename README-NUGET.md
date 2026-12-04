@@ -14,7 +14,8 @@ Reads the **NIS** (Numero Identificativo Servizi, EF.ID_Servizi) of the Italian 
 * Waits for a reader to be connected and for a card to be placed on it or removed, and reports a card removed during
   the reading with its own exception.
 * Any channel: `CieNisReader` works on an `IApduTransport`; `PcscTransport` is the PC/SC one.
-* .NET 8 and .NET 10, trimming and Native AOT compatible.
+* **Targets**: `.NET 10`, `.NET 8`, `.NET 6`, `.NET Framework 4.7.2` and `.NET Framework 4.6.2`.
+* **AOT ready**: works in Native AOT applications on .NET 8 and 10, and supports trimming on .NET 6 and later.
 
 ## Example
 

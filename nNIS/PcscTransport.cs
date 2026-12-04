@@ -65,7 +65,7 @@ public sealed class PcscTransport : IApduTransport, IDisposable
     /// <summary>The ATR of the card (for a contactless card, the pseudo-ATR the reader builds).</summary>
     public byte[] GetAtr()
     {
-        ObjectDisposedException.ThrowIf(_disposed, this);
+        ThrowIfDisposed();
         try
         {
             return _reader.GetStatus().GetAtr();
@@ -80,7 +80,7 @@ public sealed class PcscTransport : IApduTransport, IDisposable
     public byte[] Transmit(byte[] command)
     {
         ArgumentNullException.ThrowIfNull(command);
-        ObjectDisposedException.ThrowIf(_disposed, this);
+        ThrowIfDisposed();
 
         byte[] buffer = new byte[ReceiveBufferSize];
         int received;
@@ -94,6 +94,14 @@ public sealed class PcscTransport : IApduTransport, IDisposable
         }
 
         return buffer.AsSpan(0, received).ToArray();
+    }
+
+    private void ThrowIfDisposed()
+    {
+        if (_disposed)
+        {
+            throw new ObjectDisposedException(nameof(PcscTransport));
+        }
     }
 
     /// <summary>Disconnects from the card (leaving it as it is) and releases the PC/SC context.</summary>

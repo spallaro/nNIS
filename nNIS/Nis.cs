@@ -53,7 +53,7 @@ public sealed class Nis : IEquatable<Nis>
             return false;
         }
 
-        Span<char> digits = stackalloc char[Length];
+        char[] digits = new char[Length];
         for (int i = 0; i < Length; i++)
         {
             byte b = content[i];

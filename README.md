@@ -1,5 +1,13 @@
 # nNIS
 
+[![NuGet version](https://img.shields.io/nuget/v/nNIS.svg)](https://www.nuget.org/packages/nNIS/)
+[![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.6.2%20|%204.7.2-white)](https://learn.microsoft.com/lifecycle/products/microsoft-net-framework)
+[![Target Framework](https://img.shields.io/badge/.NET-6%20|%208%20|%2010-white)](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
+[![Native AOT](https://img.shields.io/badge/.NET%20AOT-8%20|%2010-white)](https://learn.microsoft.com/dotnet/core/deploying/native-aot/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-white.svg)](https://opensource.org/licenses/MIT)
+
+> **Please note:** this project is AI-assisted.
+
 Reads the **NIS** (Numero Identificativo Servizi) of the Italian electronic identity card (**CIE 3.0**) with a PC/SC
 reader, contactless (NFC) or contact, in .NET. No PIN is needed.
 
@@ -71,7 +79,7 @@ example) by implementing `Transmit(byte[]) → byte[]`.
 
 ## The command-line tool
 
-`nNIS.Cli` waits for a card, reads its NIS, waits for the card to be removed and starts again, until Ctrl+C. It logs
+`nNIS.Cli` (.NET 6, 8 and 10) waits for a card, reads its NIS, waits for the card to be removed and starts again, until Ctrl+C. It logs
 every APDU in hexadecimal, with SW1 SW2 and their meaning.
 
 ```
@@ -89,7 +97,7 @@ dotnet run --project nNIS.Cli -f net10.0 -- --once --reader cyberJack
 Exit codes: `0` read (or stopped, without `--once`), `-1` invalid arguments, `-2` stopped before reading, `-10` reader
 error, `-11` card removed, `-20` not a CIE, `-30` error status word, `-31` invalid content.
 
-The tool can be published in Native AOT, as a single executable without the .NET runtime (Visual Studio's C++ tools
+On .NET 8 and 10 the tool can be published in Native AOT, as a single executable without the .NET runtime (Visual Studio's C++ tools
 are needed on Windows, and `vswhere.exe` in the PATH):
 
 ```
@@ -103,15 +111,16 @@ dotnet build
 dotnet test
 ```
 
-The tests use a simulated card (`nNIS.Tests/FakeCard.cs`) and check the commands sent, the fallbacks, `61 XX` and
+The tests run on all five targets. They use a simulated card (`nNIS.Tests/FakeCard.cs`) and check the commands sent, the fallbacks, `61 XX` and
 `6C XX`, and the validation of the content. A Release build also produces the NuGet package
 (`nNIS/bin/Release/nNIS.<version>.nupkg`).
 
 ## Targets
 
-.NET 8 and .NET 10, trimming and Native AOT compatible. The only dependency is
+.NET 10, .NET 8, .NET 6, .NET Framework 4.7.2 and .NET Framework 4.6.2, the same as nMRTD and MiniBer. Native AOT
+compatible on .NET 8 and 10, trimming compatible on .NET 6 and later. The only dependency is
 [PCSC](https://github.com/danm-de/pcsc-sharp) (WinSCard on Windows, PC/SC-lite on Linux and macOS), the same used by
-nMRTD.
+nMRTD; on .NET Framework also `System.Memory`.
 
 ## License
 

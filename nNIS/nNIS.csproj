@@ -6,8 +6,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
-    <!-- net8.0 is out of support but kept so that .NET 8 and 9 apps can use the library. -->
+    <!-- Same targets as nMRTD and MiniBer. net6.0 and net8.0 are out of support but kept for the apps still
+         on them. -->
+    <TargetFrameworks>net462;net472;net6.0;net8.0;net10.0</TargetFrameworks>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -19,10 +20,14 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
-  <!-- Trimming and Native AOT (both targets are .NET 8 or later). -->
-  <PropertyGroup>
+  <!-- Trimming: the trim analyzer works from net6.0 onward (not on .NET Framework). -->
+  <PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp'">
     <IsTrimmable>true</IsTrimmable>
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+  </PropertyGroup>
+
+  <!-- Native AOT: supported by the SDK from .NET 8 (net8.0 and net10.0). -->
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
     <IsAotCompatible>true</IsAotCompatible>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
@@ -33,7 +38,7 @@
     <PackageId>nNIS</PackageId>
     <Version>0.1.0</Version>
     <Title>nNIS</Title>
-    <Description>Reads the NIS (Numero Identificativo Servizi, EF.ID_Servizi) of the Italian electronic identity card (CIE 3.0) with PC/SC readers, contactless or contact, without the PIN.</Description>
+    <Description>.NET 6/8/10 and .NET Framework 4.6.2/4.7.2 library that reads the NIS (Numero Identificativo Servizi, EF.ID_Servizi) of the Italian electronic identity card (CIE 3.0) with PC/SC readers, contactless or contact, without the PIN. Native AOT compatible on .NET 8 and 10.</Description>
     <Authors>Sebastiano Pallaro</Authors>
     <!-- A fixed string, not the current year: the build output must not depend on the date. -->
     <Copyright>© 2026 $(Authors)</Copyright>
@@ -74,6 +79,16 @@
 
   <ItemGroup>
     <PackageReference Include="PCSC" Version="7.0.1" />
+  </ItemGroup>
+
+  <!-- .NET Framework 4.6.2 and 4.7.2: PolySharp generates the internal types the compiler needs (IsExternalInit,
+       Index, nullable attributes) and adds no dependency; System.Memory is the official package for Span and
+       Memory. Only these targets get them, as in nMRTD. -->
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers" />
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+    <Using Remove="System.Net.Http" />
+    <Using Include="nNIS.Compat" />
   </ItemGroup>
 
   <ItemGroup>
