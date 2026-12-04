@@ -44,6 +44,7 @@
     <PackageTags>cie;nis;id-servizi;carta-identita-elettronica;eid;smartcard;pcsc;nfc</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>nNIS.png</PackageIcon>
     <RepositoryUrl>https://github.com/spallaro/nNIS</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/spallaro/nNIS</PackageProjectUrl>
@@ -97,6 +98,7 @@
   <ItemGroup>
     <!-- nuget.org shows a shorter README; the full one is on GitHub. -->
     <None Include="..\README-NUGET.md" Pack="true" PackagePath="\README.md" />
+    <None Include="..\nNIS.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>
