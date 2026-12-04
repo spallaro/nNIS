@@ -47,8 +47,8 @@ for (int i = 0; i < args.Length; i++)
             Console.WriteLine(Usage);
             return ExitCodes.Success;
         default:
-            Console.Error.WriteLine($"Unknown option or missing value: {args[i]}");
-            Console.Error.WriteLine(Usage);
+            await Console.Error.WriteLineAsync($"Unknown option or missing value: {args[i]}");
+            await Console.Error.WriteLineAsync(Usage);
             return ExitCodes.InvalidArguments;
     }
 }
@@ -75,7 +75,7 @@ try
 }
 catch (NisReaderException ex)
 {
-    Console.Error.WriteLine(ex.Message);
+    await Console.Error.WriteLineAsync(ex.Message);
     return ExitCodes.ReaderError;
 }
 
@@ -124,7 +124,7 @@ catch (OperationCanceledException)
 }
 catch (NisReaderException ex)
 {
-    Console.Error.WriteLine(ex.Message);
+    await Console.Error.WriteLineAsync(ex.Message);
     return ExitCodes.ReaderError;
 }
 

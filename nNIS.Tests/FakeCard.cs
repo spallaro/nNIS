@@ -49,9 +49,10 @@ internal sealed class FakeCard : IApduTransport
         byte[] bytes = new byte[hex.Length / 2];
         for (int i = 0; i < bytes.Length; i++)
         {
-            bytes[i] = byte.Parse(hex.Substring(2 * i, 2), System.Globalization.NumberStyles.HexNumber,
-                System.Globalization.CultureInfo.InvariantCulture);
+            bytes[i] = (byte)((HexValue(hex[2 * i]) << 4) | HexValue(hex[(2 * i) + 1]));
         }
         return bytes;
     }
+
+    private static int HexValue(char c) => c <= '9' ? c - '0' : c - 'A' + 10;
 }

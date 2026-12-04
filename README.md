@@ -115,6 +115,23 @@ The tests run on all five targets. They use a simulated card (`nNIS.Tests/FakeCa
 `6C XX`, and the validation of the content. A Release build also produces the NuGet package
 (`nNIS/bin/Release/nNIS.<version>.nupkg`).
 
+## Static analysis
+
+The repository is analyzed with a local SonarQube (project key `nNIS`), including test coverage. From PowerShell,
+with an analysis token in `$token`:
+
+```powershell
+dotnet-sonarscanner begin /k:"nNIS" /n:"nNIS" /v:"0.1.0" /d:sonar.host.url="http://localhost:9000" /d:sonar.token="$token" /d:sonar.cs.opencover.reportsPaths="nNIS.Tests/TestResults/**/coverage.opencover.xml" /d:sonar.coverage.exclusions="nNIS.Cli/**"
+dotnet build nNIS.sln --no-incremental
+dotnet test nNIS.sln --no-build --collect:"XPlat Code Coverage" --results-directory nNIS.Tests/TestResults
+dotnet-sonarscanner end /d:sonar.token="$token"
+```
+
+`nNIS.Cli` is left out of the coverage: it is a demo program, run by hand. `PcscTransport` and `PcscReaders` need a
+real reader, so the tests don't reach them. Delete `nNIS.Tests/TestResults` before each analysis, so that only the
+last coverage is read. From Git Bash, set `MSYS_NO_PATHCONV=1` first: otherwise arguments like `/k:` are turned into
+paths.
+
 ## Targets
 
 .NET 10, .NET 8, .NET 6, .NET Framework 4.7.2 and .NET Framework 4.6.2, the same as nMRTD and MiniBer. Native AOT
