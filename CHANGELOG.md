@@ -1,5 +1,13 @@
 # Changelog for nNIS
 
+## Unreleased
+
+### Changed
+
+- Under the CIE application, EF.ID_Servizi is read by short file identifier first, as under the IAS application,
+  and selected by file identifier only if the card refuses that. On a CIE without the IAS application the reading
+  takes three commands instead of five.
+
 ## 0.1.0
 
 First version.

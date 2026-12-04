@@ -53,26 +53,50 @@ public class CieNisReaderTests
             .On(ReadBySfi, "6A 82")
             .On(SelectIdServizi, "6A 82")
             .On(SelectCie, "90 00")
-            .On(SelectIdServizi, "90 00")
-            .On(ReadBinary, NisBytes + " 90 00");
+            .On(ReadBySfi, NisBytes + " 90 00");
 
         Assert.Equal("123456789012", new CieNisReader(card).ReadNis().Value);
-        Assert.Equal(
-            [SelectIas, ReadBySfi, SelectIdServizi, SelectCie, SelectIdServizi, ReadBinary],
-            card.Received);
+        Assert.Equal([SelectIas, ReadBySfi, SelectIdServizi, SelectCie, ReadBySfi], card.Received);
     }
 
+    /// <summary>The answers of a real CIE without the IAS application (ATR historical bytes "ITJ4C").</summary>
     [Fact]
-    public void Selects_the_CIE_application_when_the_IAS_application_is_missing()
+    public void Reads_by_SFI_under_the_CIE_application_when_the_IAS_application_is_missing()
     {
         FakeCard card = new FakeCard()
             .On(SelectIas, "6A 82")
             .On(SelectCie, "90 00")
+            .On(ReadBySfi, NisBytes + " 90 00");
+
+        Assert.Equal("123456789012", new CieNisReader(card).ReadNis().Value);
+        Assert.Equal([SelectIas, SelectCie, ReadBySfi], card.Received);
+    }
+
+    [Fact]
+    public void Selects_the_file_under_the_CIE_application_when_the_card_refuses_the_SFI()
+    {
+        FakeCard card = new FakeCard()
+            .On(SelectIas, "6A 82")
+            .On(SelectCie, "90 00")
+            .On(ReadBySfi, "6A 82")
             .On(SelectIdServizi, "90 00")
             .On(ReadBinary, NisBytes + " 90 00");
 
         Assert.Equal("123456789012", new CieNisReader(card).ReadNis().Value);
-        Assert.Equal([SelectIas, SelectCie, SelectIdServizi, ReadBinary], card.Received);
+        Assert.Equal([SelectIas, SelectCie, ReadBySfi, SelectIdServizi, ReadBinary], card.Received);
+    }
+
+    [Fact]
+    public void A_CIE_application_without_the_file_is_reported()
+    {
+        FakeCard card = new FakeCard()
+            .On(SelectIas, "6A 82")
+            .On(SelectCie, "90 00")
+            .On(ReadBySfi, "6A 82")
+            .On(SelectIdServizi, "6A 82");
+
+        CardCommandException ex = Assert.Throws<CardCommandException>(() => new CieNisReader(card).ReadNis());
+        Assert.Equal(0x6A82, ex.StatusWord);
     }
 
     [Fact]

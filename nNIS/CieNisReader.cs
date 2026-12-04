@@ -28,10 +28,12 @@ namespace nNIS;
 ///     (<c>00 A4 02 04 02 10 01</c>) and <c>READ BINARY</c> from offset 0 (<c>00 B0 00 00 0C</c>).
 ///   </description></item>
 ///   <item><description>
-///     If the file is not found in the current application, <c>SELECT</c> of the CIE application,
-///     AID <c>A0 00 00 00 00 39</c> (<c>00 A4 04 0C 06 A0 00 00 00 00 39</c>), then again <c>SELECT</c> of the file and <c>READ BINARY</c>. This is
-///     the path of the official CIE middleware (<c>IAS::SelectAID_CIE</c> and <c>IAS::ReadIdServizi</c>
-///     in <c>cie-middleware</c>), where EF.ID_Servizi is under that application.
+///     If the IAS application is missing or doesn't have the file, <c>SELECT</c> of the CIE application,
+///     AID <c>A0 00 00 00 00 39</c> (<c>00 A4 04 0C 06 A0 00 00 00 00 39</c>), where the official CIE middleware
+///     reads EF.ID_Servizi (<c>IAS::SelectAID_CIE</c> and <c>IAS::ReadIdServizi</c> in <c>cie-middleware</c>).
+///     Under it, the same two reads again: <c>READ BINARY</c> by SFI, then <c>SELECT</c> of the file and
+///     <c>READ BINARY</c>. On a CIE without the IAS application, the read by SFI under the CIE application
+///     takes three commands in all, instead of five.
 ///   </description></item>
 ///   <item><description>The 12 bytes read must be 12 ASCII digits (<see cref="Nis.FromBytes"/>).</description></item>
 /// </list>
@@ -115,18 +117,10 @@ public sealed class CieNisReader
         Response selectIas = Send("SELECT IAS application", SelectByName(IasAid));
         bool iasSelected = selectIas.StatusWord == SwSuccess;
 
-        // Step 2: READ BINARY by SFI, no file selection needed.
+        // Steps 2 and 3: READ BINARY by SFI, then SELECT of the file by identifier and READ BINARY.
         if (iasSelected)
         {
-            Response bySfi = Send("READ BINARY EF.ID_Servizi (SFI)", ReadBinaryBySfi(IdServiziSfi, Nis.Length));
-            if (IsData(bySfi))
-            {
-                return bySfi.Data;
-            }
-            ThrowUnlessTryNext(bySfi);
-
-            // Step 3: SELECT the file by identifier in the current application, then READ BINARY.
-            byte[]? inIas = SelectAndRead();
+            byte[]? inIas = ReadBySfi() ?? SelectAndRead();
             if (inIas is not null)
             {
                 return inIas;
@@ -143,12 +137,33 @@ public sealed class CieNisReader
                 new CardCommandException("SELECT failed.", failed.Exchange));
         }
 
-        return SelectAndRead() ?? throw new CardCommandException(
+        // The same two reads under the CIE application.
+        return ReadBySfi() ?? SelectAndRead() ?? throw new CardCommandException(
             "EF.ID_Servizi (1001) is not on the card.", _lastFailure!.Exchange);
     }
 
-    /// <summary>The last response of <see cref="SelectAndRead"/> that sent the reading to the next path.</summary>
+    /// <summary>
+    /// The last response of <see cref="ReadBySfi"/> or <see cref="SelectAndRead"/> that sent the reading to the
+    /// next path.
+    /// </summary>
     private Response? _lastFailure;
+
+    /// <summary>
+    /// READ BINARY of EF.ID_Servizi by SFI in the current application, with no file selection.
+    /// <see langword="null"/> if the card doesn't read it this way (a status word of
+    /// <see cref="TryNextPathStatusWords"/>).
+    /// </summary>
+    private byte[]? ReadBySfi()
+    {
+        Response bySfi = Send("READ BINARY EF.ID_Servizi (SFI)", ReadBinaryBySfi(IdServiziSfi, Nis.Length));
+        if (IsData(bySfi))
+        {
+            return bySfi.Data;
+        }
+        ThrowUnlessTryNext(bySfi);
+        _lastFailure = bySfi;
+        return null;
+    }
 
     /// <summary>
     /// SELECT EF.ID_Servizi by file identifier and READ BINARY from offset 0. <see langword="null"/> if the file

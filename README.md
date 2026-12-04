@@ -27,7 +27,7 @@ a new NIS. It is not signed by itself, so reading it proves nothing about the ca
 | 1 | SELECT of the IAS application (AID `A0 00 00 00 30 80 00 00 00 09 81 60 01`) | `00 A4 04 00 0D A0 00 00 00 30 80 00 00 00 09 81 60 01` |
 | 2 | READ BINARY of EF.ID_Servizi by SFI, 12 bytes | `00 B0 81 00 0C` |
 | 3 | If the card refuses step 2: SELECT of the file, then READ BINARY | `00 A4 02 04 02 10 01`, `00 B0 00 00 0C` |
-| 4 | If the file is not found: SELECT of the CIE application (AID `A0 00 00 00 00 39`), then step 3 again | `00 A4 04 0C 06 A0 00 00 00 00 39` |
+| 4 | If the IAS application is missing or doesn't have the file: SELECT of the CIE application (AID `A0 00 00 00 00 39`), then steps 2 and 3 again | `00 A4 04 0C 06 A0 00 00 00 00 39` |
 | 5 | The 12 bytes must be 12 ASCII digits | |
 
 Step 4 is the path of the official CIE middleware (`IAS::SelectAID_CIE` and `IAS::ReadIdServizi` in
