@@ -1,5 +1,11 @@
 # Changelog for nNIS
 
+## 0.1.2
+
+### Added
+
+- The package has an icon.
+
 ## 0.1.1
 
 ### Changed
