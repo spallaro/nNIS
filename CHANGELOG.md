@@ -1,6 +1,6 @@
 # Changelog for nNIS
 
-## Unreleased
+## 0.1.1
 
 ### Changed
 

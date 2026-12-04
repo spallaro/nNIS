@@ -35,7 +35,7 @@
   <!-- NuGet package metadata -->
   <PropertyGroup>
     <PackageId>nNIS</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Title>nNIS</Title>
     <Description>.NET 6/8/10 and .NET Framework 4.6.2/4.7.2 library that reads the NIS (Numero Identificativo Servizi, EF.ID_Servizi) of the Italian electronic identity card (CIE 3.0) with PC/SC readers, contactless or contact, without the PIN. Native AOT compatible on .NET 8 and 10.</Description>
     <Authors>Sebastiano Pallaro</Authors>

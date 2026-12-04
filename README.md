@@ -121,7 +121,7 @@ The repository can be analyzed with SonarQube (project key `nNIS`), including te
 with the server address in `$url` and an analysis token in `$token`:
 
 ```powershell
-dotnet-sonarscanner begin /k:"nNIS" /n:"nNIS" /v:"0.1.0" /d:sonar.host.url="$url" /d:sonar.token="$token" /d:sonar.cs.opencover.reportsPaths="nNIS.Tests/TestResults/**/coverage.opencover.xml" /d:sonar.coverage.exclusions="nNIS.Cli/**"
+dotnet-sonarscanner begin /k:"nNIS" /n:"nNIS" /v:"0.1.1" /d:sonar.host.url="$url" /d:sonar.token="$token" /d:sonar.cs.opencover.reportsPaths="nNIS.Tests/TestResults/**/coverage.opencover.xml" /d:sonar.coverage.exclusions="nNIS.Cli/**"
 dotnet build nNIS.sln --no-incremental
 dotnet test nNIS.sln --no-build --collect:"XPlat Code Coverage" --results-directory nNIS.Tests/TestResults
 dotnet-sonarscanner end /d:sonar.token="$token"
